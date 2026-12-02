@@ -16,6 +16,12 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             heading: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#064E3B',
+            emeraldMid: '#047857',
+            goldAccent: '#D97706',
+            goldLight: '#F59E0B',
           }
         }
       }
@@ -23,7 +29,7 @@
   </script>
   <style>
     .glass-nav {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
     }
     @keyframes pulse-ring {
@@ -37,26 +43,6 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-800 selection:text-white">
-
-  <!-- Local Setup Helper Bar (Only shows when opened locally via file:// so visitors never see it) -->
-  <div id="local-setup-bar" class="hidden bg-amber-50 border-b border-amber-300 text-amber-950 px-4 py-3 text-xs sm:text-sm">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded bg-amber-500 text-white font-bold text-xs">SETUP MODE</span>
-        <span>Attach Sajid Farooq's photo here to permanently embed it inside your HTML file before uploading:</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <label class="cursor-pointer bg-white hover:bg-amber-100 border border-amber-400 font-semibold px-3 py-1.5 rounded-lg transition">
-          1. Select Sajid Farooq Photo
-          <input type="file" accept="image/*" class="hidden" onchange="embedImage(event, 'founder')" />
-        </label>
-        <button onclick="downloadSelfContainedHTML()" class="bg-emerald-900 hover:bg-emerald-800 text-white font-bold px-3.5 py-1.5 rounded-lg transition cursor-pointer">
-          2. Download Ready HTML
-        </button>
-        <button onclick="document.getElementById('local-setup-bar').style.display='none'" class="text-slate-500 hover:text-slate-800 px-2 font-bold cursor-pointer" title="Hide bar">✕</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80 shadow-sm">
@@ -101,10 +87,10 @@
   <section id="home" class="relative overflow-hidden bg-emerald-950 text-white">
     <div class="absolute inset-0">
       <img src="hero-house.jpg"
-           onerror="this.onerror=null; this.src=FALLBACKS.house;"
+           onerror="this.style.display='none'"
            alt="Luxury Home in Mehria Town Attock"
            class="w-full h-full object-cover opacity-35" />
-      <div class="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/90 to-emerald-900/70"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/90 to-emerald-900/65"></div>
     </div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
@@ -159,7 +145,7 @@
           <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-2xl">
             <div class="relative rounded-xl overflow-hidden aspect-[16/10] bg-emerald-900">
               <img src="mehria-boulevard.jpg"
-                   onerror="this.onerror=null; this.src=FALLBACKS.plot;"
+                   onerror="this.src='hero-house.jpg'"
                    alt="Mehria Town Boulevard Attock"
                    class="w-full h-full object-cover" />
               <div class="absolute bottom-3 left-3 right-3 bg-slate-950/80 backdrop-blur-md px-4 py-3 rounded-lg border border-white/10 flex items-center justify-between">
@@ -172,17 +158,13 @@
             </div>
             <div class="grid grid-cols-2 gap-3 mt-3">
               <div class="rounded-xl overflow-hidden relative aspect-[16/10] bg-emerald-900">
-                <img src="hero-house.jpg"
-                     onerror="this.onerror=null; this.src=FALLBACKS.house;"
-                     alt="Modern Houses" class="w-full h-full object-cover" />
+                <img src="hero-house.jpg" alt="Modern Houses" class="w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-2.5">
                   <span class="text-xs font-bold text-white">Designer Houses</span>
                 </div>
               </div>
               <div class="rounded-xl overflow-hidden relative aspect-[16/10] bg-emerald-900">
-                <img src="attock-land.jpg"
-                     onerror="this.onerror=null; this.src=FALLBACKS.land;"
-                     alt="Commercial & Agricultural Land" class="w-full h-full object-cover" />
+                <img src="attock-land.jpg" alt="Commercial & Agricultural Land" class="w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-2.5">
                   <span class="text-xs font-bold text-white">Plots &amp; Open Land</span>
                 </div>
@@ -205,15 +187,17 @@
 
       <!-- Filter Buttons -->
       <div class="flex flex-wrap gap-2" id="filter-buttons">
-        <button onclick="filterProperties('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-emerald-900 text-white shadow-sm transition cursor-pointer">All Listings</button>
-        <button onclick="filterProperties('house')" data-filter="house" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-700 transition cursor-pointer">Houses</button>
-        <button onclick="filterProperties('plot')" data-filter="plot" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-700 transition cursor-pointer">Residential Plots</button>
-        <button onclick="filterProperties('land')" data-filter="land" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-700 transition cursor-pointer">Commercial &amp; Land</button>
+        <button onclick="filterProperties('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-emerald-900 text-white shadow-sm transition">All Listings</button>
+        <button onclick="filterProperties('house')" data-filter="house" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-700 transition">Houses</button>
+        <button onclick="filterProperties('plot')" data-filter="plot" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-700 transition">Residential Plots</button>
+        <button onclick="filterProperties('land')" data-filter="land" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-700 transition">Commercial &amp; Land</button>
       </div>
     </div>
 
     <!-- Property Cards Grid -->
-    <div id="property-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    <div id="property-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Populated dynamically via JS -->
+    </div>
   </section>
 
   <!-- Leadership / Sajid Farooq Profile Section -->
@@ -226,17 +210,17 @@
             <div class="relative w-full max-w-sm aspect-square rounded-2xl overflow-hidden border-4 border-amber-400/40 shadow-2xl bg-emerald-900">
               <img id="founder-photo"
                    src="sajid-farooq.jpg"
-                   onerror="this.onerror=null; this.src=FALLBACKS.founder;"
                    alt="Sajid Farooq - Founder of Al-Makkah Property Advisors"
                    class="w-full h-full object-cover object-top" />
               <div class="absolute bottom-3 left-3 bg-emerald-950/90 backdrop-blur-md border border-amber-400/40 px-3.5 py-1.5 rounded-lg">
                 <p class="text-xs font-bold text-amber-400">40+ Years Experience</p>
               </div>
             </div>
+            <!-- Optional Quick Photo Switcher for Owner -->
             <label class="mt-4 inline-flex items-center gap-2 text-xs text-emerald-200 hover:text-amber-300 cursor-pointer transition">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-              <span>Change / Upload Portrait Photo</span>
-              <input type="file" accept="image/*" class="hidden" onchange="embedImage(event, 'founder')" />
+              <span>Preview custom photo</span>
+              <input type="file" accept="image/*" class="hidden" onchange="previewFounderPhoto(event)" />
             </label>
           </div>
 
@@ -488,75 +472,10 @@
   </a>
 
   <script>
-    // Self-contained high-resolution SVG architectural & executive fallbacks (zero broken icons ever)
-    const FALLBACKS = {
-      founder: "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#064E3B"/>
-              <stop offset="100%" stop-color="#022C22"/>
-            </linearGradient>
-            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FBBF24"/>
-              <stop offset="100%" stop-color="#D97706"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="600" fill="url(#bg)"/>
-          <circle cx="300" cy="300" r="240" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.25"/>
-          <circle cx="300" cy="215" r="78" fill="#10B981" fill-opacity="0.22" stroke="#FBBF24" stroke-width="2.5"/>
-          <path d="M155 485 C155 385, 445 385, 445 485" fill="#10B981" fill-opacity="0.22" stroke="#FBBF24" stroke-width="2.5"/>
-          <text x="300" y="232" text-anchor="middle" fill="#FBBF24" font-family="sans-serif" font-size="54" font-weight="800">SF</text>
-          <text x="300" y="525" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="700">SAJID FAROOQ</text>
-          <text x="300" y="555" text-anchor="middle" fill="#FCD34D" font-family="sans-serif" font-size="14" font-weight="600">Founder &amp; Principal Advisor</text>
-        </svg>
-      `),
-      house: "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#064E3B"/>
-              <stop offset="100%" stop-color="#047857"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="500" fill="url(#sky)"/>
-          <rect y="365" width="800" height="135" fill="#022C22"/>
-          <polygon points="180,250 400,115 620,250" fill="#D97706"/>
-          <rect x="220" y="250" width="360" height="135" fill="#F8FAFC" rx="6"/>
-          <rect x="360" y="295" width="80" height="90" fill="#064E3B" rx="4"/>
-          <rect x="255" y="280" width="70" height="55" fill="#34D399" fill-opacity="0.35" stroke="#064E3B" stroke-width="3"/>
-          <rect x="475" y="280" width="70" height="55" fill="#34D399" fill-opacity="0.35" stroke="#064E3B" stroke-width="3"/>
-          <text x="400" y="435" text-anchor="middle" fill="#FBBF24" font-family="sans-serif" font-size="22" font-weight="700">DESIGNER RESIDENCES • MEHRIA TOWN ATTOCK</text>
-        </svg>
-      `),
-      plot: "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-          <rect width="800" height="500" fill="#065F46"/>
-          <polygon points="310,500 375,180 425,180 490,500" fill="#1E293B"/>
-          <line x1="400" y1="200" x2="400" y2="490" stroke="#FBBF24" stroke-width="4" stroke-dasharray="18,14"/>
-          <rect x="80" y="240" width="180" height="110" fill="none" stroke="#34D399" stroke-width="3" stroke-dasharray="8,6"/>
-          <rect x="540" y="240" width="180" height="110" fill="none" stroke="#34D399" stroke-width="3" stroke-dasharray="8,6"/>
-          <text x="400" y="110" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="800">ALLAH HOO CHOWK BOULEVARD</text>
-          <text x="400" y="142" text-anchor="middle" fill="#FCD34D" font-family="sans-serif" font-size="16" font-weight="600">Residential &amp; Commercial Plots • Mehria Town</text>
-        </svg>
-      `),
-      land: "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-          <rect width="800" height="500" fill="#047857"/>
-          <path d="M0,260 Q200,190 400,250 T800,230 L800,500 L0,500 Z" fill="#064E3B"/>
-          <path d="M0,330 Q260,280 520,340 T800,310 L800,500 L0,500 Z" fill="#022C22"/>
-          <circle cx="640" cy="120" r="42" fill="#FBBF24" fill-opacity="0.85"/>
-          <text x="400" y="425" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="800">PRIME AGRICULTURAL &amp; COMMERCIAL LAND</text>
-          <text x="400" y="455" text-anchor="middle" fill="#FCD34D" font-family="sans-serif" font-size="16" font-weight="600">Verified Registry &amp; Road Frontage • Attock City</text>
-        </svg>
-      `)
-    };
-
     const properties = [
       {
         title: "10 Marla Designer Double-Storey House",
         category: "house",
-        fallbackKey: "house",
         badge: "Hot Listing",
         location: "Main Boulevard Vicinity, Mehria Town, Attock",
         size: "10 Marla",
@@ -567,7 +486,6 @@
       {
         title: "1 Kanal Prime Residential Boulevard Plot",
         category: "plot",
-        fallbackKey: "plot",
         badge: "Prime Plot",
         location: "Near Allah Hoo Chowk, Mehria Town, Attock",
         size: "1 Kanal (20 Marla)",
@@ -578,7 +496,6 @@
       {
         title: "4 Kanal Commercial & Agricultural Land",
         category: "land",
-        fallbackKey: "land",
         badge: "High ROI",
         location: "Main Road Front, Attock City",
         size: "4 Kanal",
@@ -589,7 +506,6 @@
       {
         title: "5 Marla Modern Family House",
         category: "house",
-        fallbackKey: "house",
         badge: "Ready to Move",
         location: "Block B, Mehria Town, Attock",
         size: "5 Marla",
@@ -600,7 +516,6 @@
       {
         title: "7 Marla Corner Residential Plot",
         category: "plot",
-        fallbackKey: "plot",
         badge: "Corner Plot",
         location: "Mehria Town, Attock City",
         size: "7 Marla",
@@ -611,7 +526,6 @@
       {
         title: "8 Kanal Fertile & Development Land",
         category: "land",
-        fallbackKey: "land",
         badge: "Verified Title",
         location: "Attock City Outskirts",
         size: "1 Acre (8 Kanal)",
@@ -631,10 +545,7 @@
           <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-md hover:shadow-xl transition flex flex-col justify-between group">
             <div>
               <div class="relative aspect-[16/10] overflow-hidden bg-emerald-950">
-                <img src="${item.image}"
-                     onerror="this.onerror=null; this.src=FALLBACKS['${item.fallbackKey}'];"
-                     alt="${item.title}"
-                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                 <span class="absolute top-3 left-3 bg-emerald-950/90 text-amber-400 text-xs font-bold px-3 py-1 rounded-full border border-amber-400/30">${item.badge}</span>
                 <span class="absolute bottom-3 right-3 bg-white/95 text-emerald-950 text-xs font-extrabold px-3 py-1 rounded-lg shadow">${item.size}</span>
               </div>
@@ -663,9 +574,9 @@
     function filterProperties(category) {
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if (btn.dataset.filter === category) {
-          btn.className = 'filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-emerald-900 text-white shadow-sm transition cursor-pointer';
+          btn.className = 'filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-emerald-900 text-white shadow-sm transition';
         } else {
-          btn.className = 'filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-700 transition cursor-pointer';
+          btn.className = 'filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-emerald-700 transition';
         }
       });
       renderProperties(category);
@@ -702,36 +613,14 @@
       window.open(`https://wa.me/923155190509?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
-    function embedImage(event, target) {
+    function previewFounderPhoto(event) {
       const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        if (target === 'founder') {
-          const img = document.getElementById('founder-photo');
-          img.src = e.target.result;
-          img.setAttribute('src', e.target.result);
-        }
-      };
-      reader.readAsDataURL(file);
+      if (file) {
+        document.getElementById('founder-photo').src = URL.createObjectURL(file);
+      }
     }
 
-    function downloadSelfContainedHTML() {
-      const clone = document.documentElement.cloneNode(true);
-      const bar = clone.querySelector('#local-setup-bar');
-      if (bar) bar.remove();
-      const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'index.html';
-      a.click();
-    }
-
-    if (window.location.protocol === 'file:') {
-      document.getElementById('local-setup-bar').classList.remove('hidden');
-    }
-
+    // Initialize on load
     renderProperties('all');
     convertLandArea();
   </script>
